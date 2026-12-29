@@ -42,7 +42,7 @@ body.still,body.still *,body.still *::after{animation:none!important}
     const times=q.match(/([01]?\d|2[0-3])[:.][0-5]\d/g);
     if(times){go('result');$('times').value=times.join(', ');return L('ใส่เวลาให้แล้ว กรุณากรอกชื่อยา ตรวจเวลา แล้วกดบันทึก','Times filled. Enter the medicine name, check, then save.')}
     if(/สแกน|ถ่าย|scan|photo/i.test(q)){go('scan');return L('วางฉลากในที่สว่าง ถือกล้องห่างประมาณหนึ่งคืบ แล้วกดถ่ายภาพ','Use good light, hold the camera about 20 cm away, then take a photo.')}
-    if(/พิมพ์|ปริ้น|เบรล|print|braille/i.test(q)){go('label');return L('กรอกข้อความ แล้วดาวน์โหลดไฟล์เบรลล์ ตอนนี้รองรับอังกฤษและตัวเลข','Enter text and download the braille file. English and numbers only.')}
+    if(/พิมพ์|ปริ้น|เบรล|print|braille/i.test(q)){go('label');return L('กรอกข้อความ แล้วดาวน์โหลดไฟล์เบรลล์ รองรับไทย อังกฤษ และตัวเลข','Enter text and download the braille file. Thai, English and numbers are supported.')}
     if(/เวลา|เตือน|remind|time/i.test(q))return L('พิมพ์เวลาที่ต้องการ เช่น 08:00 และ 20:00 แล้วกดส่ง','Type the times, for example 08:00 and 20:00, then send.');
     return L('ขั้นตอนใช้งาน: สแกนฉลาก ตรวจข้อมูล ใส่เวลา แล้วบันทึก เรื่องขนาดยาหรืออาการ ให้ถามเภสัชกร ฉุกเฉินโทร 1669','Steps: scan, check, add times, save. For dose or symptoms ask a pharmacist. Emergency: call 1669.');
   }
