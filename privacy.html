@@ -1,0 +1,26 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BraiLLink Privacy</title>
+<style>:root{color-scheme:light dark;--bg:#eef4ff;--card:#fff;--t:#0a2d55}@media(prefers-color-scheme:dark){:root{--bg:#061a33;--card:#0e294b;--t:#f4f7fc}}
+body{margin:0;background:var(--bg);color:var(--t);font:1.15rem/1.75 system-ui,sans-serif}header{background:linear-gradient(135deg,#061a3a,#0758c9);color:#fff;text-align:center;padding:28px 16px;border-radius:0 0 36px 36px}
+main{max-width:720px;margin:auto;padding:16px}article{background:var(--card);border-radius:24px;padding:4px 22px;margin:14px 0;box-shadow:0 8px 22px #0a2d5522}h2{font-size:1.2rem;margin:14px 0 0}
+button,a.b{font:600 1rem system-ui;border:0;border-radius:28px;padding:14px 20px;margin:6px;background:linear-gradient(145deg,#ffe36b,#ffb300);color:#0a2d55;cursor:pointer;text-decoration:none;display:inline-block}</style></head>
+<body><header><h1 id="title"></h1></header><main><button id="lang"></button><button id="read"></button><button id="stop"></button><div id="body"></div><a class="b" href="./" id="back"></a></main>
+<script>
+const T={th:{title:'นโยบายความเป็นส่วนตัว',lang:'🌐 English',read:'🔊 อ่านออกเสียง',stop:'⏹ หยุดอ่าน',back:'กลับแอป',p:[
+['ผู้ดูแลข้อมูล','ทีม PDRK มหาวิทยาลัยสงขลานครินทร์ ติดต่อ: [ใส่อีเมลทีม]'],
+['ข้อมูลที่เก็บ','ชื่อผู้ใช้ ชื่อยา วิธีใช้ คำเตือน วันหมดอายุ เวลาเตือน และประวัติการกินยา เพื่อให้ใช้ข้อมูลเดิมได้เมื่อเปลี่ยนเครื่อง'],
+['รูปถ่ายและการจัดเก็บ','รูปฉลากประมวลผลในเครื่องและไม่ถูกอัปโหลด ข้อมูลบัญชีเก็บในบริการ Supabase ที่ภูมิภาคสิงคโปร์ และไม่ขายให้บุคคลอื่น'],
+['ผู้ช่วย AI และผู้ดูแลระบบ','ข้อความในแชต AI ถูกส่งไปประมวลผลที่ Anthropic และทีมผู้พัฒนาเข้าถึงฐานข้อมูลได้เพื่อดูแลระบบ'],
+['สิทธิ์ของคุณ','คุณลบบัญชีและข้อมูลได้ที่หน้าบัญชีของฉัน ซึ่งถือเป็นการถอนความยินยอม']]},
+en:{title:'Privacy policy',lang:'🌐 ภาษาไทย',read:'🔊 Read aloud',stop:'⏹ Stop',back:'Back to app',p:[
+['Data controller','Team PDRK, Prince of Songkla University. Contact: [team email]'],
+['What we store','Username, medicine names, directions, warnings, expiry dates, reminder times and intake history, so your data follows you to a new device.'],
+['Photos and storage','Label photos are processed on your device and are not uploaded. Account data is stored with Supabase in the Singapore region and is not sold.'],
+['AI assistant and administrators','AI chat messages are processed by Anthropic. The development team can access the database to maintain the system.'],
+['Your rights','You can delete your account and data on the My account page, which withdraws your consent.']]}};
+let l='th';try{l=localStorage.getItem('lang')||'th'}catch{}
+const $=i=>document.getElementById(i);
+function show(){const t=T[l];document.documentElement.lang=l;['title','lang','read','stop','back'].forEach(k=>$(k).textContent=t[k]);$('body').innerHTML=t.p.map(([h,p])=>`<article><h2>${h}</h2><p>${p}</p></article>`).join('')}
+$('lang').onclick=()=>{speechSynthesis.cancel();l=l==='th'?'en':'th';try{localStorage.setItem('lang',l)}catch{}show()};
+$('read').onclick=()=>{speechSynthesis.cancel();T[l].p.forEach(x=>{const u=new SpeechSynthesisUtterance(x.join('. '));u.lang=l==='th'?'th-TH':'en-US';speechSynthesis.speak(u)})};
+$('stop').onclick=()=>speechSynthesis.cancel();show();
+</script></body></html>
