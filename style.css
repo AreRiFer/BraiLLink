@@ -1,0 +1,46 @@
+body{font-family:Prompt,"Noto Sans Thai",system-ui,sans-serif;line-height:1.7;color:#f4f7fc}
+body *{text-shadow:none!important;letter-spacing:normal}
+header{background:linear-gradient(135deg,#08204a,#0d4ca8,#3b2f8f);background-size:250% 250%;border-radius:0 0 40px 40px;box-shadow:0 14px 40px #0007,inset 0 -1px 0 #fff3;padding-bottom:26px}
+header>.tag{line-height:1.8;font-weight:500;padding:0 12px}
+main{max-width:720px;padding:14px 16px 24px}
+
+/* หัวข้อ: สีทึบ ไม่ตัดสระและวรรณยุกต์ */
+h1{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#fff!important;filter:none!important;line-height:1.7;margin:4px 0 14px}
+h1::after{content:'';display:block;width:56px;height:5px;border-radius:9px;background:linear-gradient(90deg,#ffd02b,#ff8a00)}
+h1:focus{outline:none}
+
+button,.btn{border-radius:22px;border:1px solid #ffffff38;background-color:#ffffff14;color:#fff;line-height:1.6;margin:8px 0;box-shadow:0 8px 24px #0005,inset 0 1px 0 #ffffff40;backdrop-filter:blur(12px)}
+button:hover,.btn:hover{filter:brightness(1.12)}
+.blue{background:linear-gradient(135deg,#2b86ff,#0a49b8)}.purple{background:linear-gradient(135deg,#8165e6,#4630a0)}
+.green{background:linear-gradient(135deg,#149b4c,#066128)}.yellow{background:linear-gradient(135deg,#ffe76e,#ffad0a);color:#0a2d55}
+
+.grid{gap:14px}
+.grid button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:148px;padding:14px 8px;border-radius:30px;margin:0}
+.grid span{width:68px;height:68px;line-height:68px;border-radius:50%;background:#ffffff2e;font-size:2.2rem}
+
+#home.on{display:grid;grid-template-columns:1fr 1fr;column-gap:14px;align-items:stretch}
+#home>*{grid-column:1/-1;order:0}
+#home>#askBtn{order:1;margin-top:14px;min-height:76px;font-size:1.25rem}
+#home>[data-go=account],#home>#mic{order:2;grid-column:auto}
+#home>label{order:3}#home>#anim{order:4;background:transparent}
+@media(max-width:420px){#home>[data-go=account],#home>#mic{grid-column:1/-1}}
+
+label{display:block;line-height:1.7;margin:16px 0 4px;font-weight:600}
+label input[type=checkbox]{width:26px;height:26px;margin-right:10px;accent-color:#ffbb00}
+input:not([type=checkbox]):not([type=file]),textarea{margin:6px 0;padding:14px 20px;border-radius:20px;border:1px solid #ffffff55;background:#04132899;color:#fff;line-height:1.6}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid #ffd02b;outline-offset:2px}
+.eye{display:block;width:auto;min-height:44px;margin:2px 0 4px auto;padding:6px 18px;font-size:.95rem;font-weight:500}
+#lang{display:block;width:auto;min-height:44px;margin:0 0 6px auto;padding:6px 18px;font-size:1rem}
+
+.card{background:#0c264999;border:1px solid #ffffff30;border-radius:24px;padding:16px 18px;backdrop-filter:blur(12px);line-height:1.7}
+a{color:#ffd86b;font-weight:600}
+
+#bubble{position:static;margin:20px 0 0;border-radius:26px 26px 26px 8px;border:1px solid #ffffff30;background:linear-gradient(135deg,#0d3f8c,#1565d8)}
+#bubble button{box-shadow:0 4px 14px #0006}
+#status{line-height:1.7;overflow-wrap:anywhere}
+
+#chat{gap:10px;padding:4px 2px}
+.msg{line-height:1.7;overflow-wrap:anywhere;border:1px solid #ffffff25;border-radius:22px 22px 22px 6px}
+.me{border-radius:22px 22px 6px 22px}
+.chips{gap:10px}.chips button{margin:0}
+footer{font-weight:500;line-height:1.8;opacity:.8}
