@@ -268,7 +268,8 @@ $('brf').onclick=()=>{
   const b=toBraille($('btext').value);if(!b){say('สร้างไฟล์ไม่ได้ ตรวจข้อความอีกครั้ง');return}
   const table=" A1B'K2L@CIF/MSP\"E3H9O6R^DJG>NTQ,*5<-U8V.%[$+X!&;:4\\0Z7(_?W]#Y)=";
   const brf=[...b].map(c=>c==='\n'?'\r\n':c===' '?' ':table[c.charCodeAt(0)-0x2800]).join('');
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([brf]));a.download='label.brf';a.click();
+  const wrapped=brf.split('\r\n').map(l=>(l.match(/.{1,32}(?= |$)|.{1,32}/g)||['']).map(x=>x.trim()).join('\r\n')).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([wrapped]));a.download='label.brf';a.click();
 };
 $('print').onclick=()=>print();
 
@@ -289,6 +290,7 @@ $('mic').onclick=()=>{
 <script>{const s=window.supabase;if(s)window.supabase={...s,createClient:(...a)=>window.db=s.createClient(...a)}}</script>
 <script src="sync.js"></script>
 <script src="plus.js"></script>
+<script src="braille-th.js"></script>
 <link rel="stylesheet" href="style.css">
 </body>
 </html>
